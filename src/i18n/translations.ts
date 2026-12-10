@@ -1,0 +1,761 @@
+import type { DifficultyLevel, Language, PieceId } from '../types/game';
+
+export const PIECE_LABELS: Record<PieceId, { ar: string; en: string }> = {
+  forehead: { ar: 'الجبهة والتاج الملكي', en: 'Forehead & Crown' },
+  left_eye: { ar: 'العين اليسرى', en: 'Left Eye' },
+  right_eye: { ar: 'العين اليمنى', en: 'Right Eye' },
+  nose: { ar: 'الأنف الملكي', en: 'Royal Nose' },
+  cheeks: { ar: 'الخدان وأجنحة النمس', en: 'Cheeks & Nemes' },
+  lower_face: { ar: 'الوجه السفلي واللحية', en: 'Lower Face & Beard' },
+};
+
+export const DIFFICULTY_LABELS: Record<DifficultyLevel, { ar: string; en: string }> = {
+  assisted: { ar: 'مُيسَّر (دعم مرتفع)', en: 'Assisted' },
+  balanced: { ar: 'متوازن', en: 'Balanced' },
+  precision: { ar: 'دقيق', en: 'Precision' },
+  master: { ar: 'حِرَفي متقدم', en: 'Master Restorer' },
+};
+
+export const TRANSLATIONS: Record<
+  Language,
+  {
+    brandTitle: string;
+    brandSub: string;
+    nav: {
+      menu: string;
+      howToPlay: string;
+      analytics: string;
+      settings: string;
+      startAction: string;
+    };
+    menu: {
+      kicker: string;
+      headline: string;
+      subheadline: string;
+      startBtn: string;
+      howToBtn: string;
+      settingsBtn: string;
+      analyticsBtn: string;
+      langToggle: string;
+      specsLine: string;
+    };
+    intro: {
+      title: string;
+      story: string;
+      missionNote: string;
+      beginBtn: string;
+      listenBtn: string;
+      backBtn: string;
+    };
+    calibration: {
+      title: string;
+      subtitle: string;
+      requestCameraBtn: string;
+      recalibrateBtn: string;
+      continueBtn: string;
+      useMouseBtn: string;
+      statusIdle: string;
+      statusRequesting: string;
+      statusLoadingModel: string;
+      statusReadyNoHand: string;
+      statusHandDetected: string;
+      statusErrorDenied: string;
+      statusErrorNoDevice: string;
+      statusErrorGeneric: string;
+      pinchTitle: string;
+      pinchDesc: string;
+      pinchMeterLabel: string;
+      pinchTestPrompt: string;
+      pinchTestSuccess: string;
+      landmarksCount: string;
+      handednessLabel: string;
+    };
+    game: {
+      title: string;
+      progressLabel: string;
+      accuracyLabel: string;
+      difficultyLabel: string;
+      controlCamera: string;
+      controlMouse: string;
+      switchToMouse: string;
+      switchToCamera: string;
+      pause: string;
+      resume: string;
+      restart: string;
+      endSession: string;
+      pausedTitle: string;
+      pausedSubtitle: string;
+      rotateHintCamera: string;
+      rotateHintMouse: string;
+      grabbedLabel: string;
+      hoverHint: string;
+      aiReasonPrefix: string;
+      narrationLabel: string;
+      placeErrorToast: string;
+      placeSuccessToast: string;
+      cameraLostBanner: string;
+    };
+    victory: {
+      title: string;
+      subtitle: string;
+      congratsSpeech: string;
+      completedLabel: string;
+      accuracyLabel: string;
+      avgTimeLabel: string;
+      stabilityLabel: string;
+      finalDifficultyLabel: string;
+      viewAnalyticsBtn: string;
+      restartBtn: string;
+      menuBtn: string;
+    };
+    dashboard: {
+      title: string;
+      subtitle: string;
+      emptyTitle: string;
+      emptyDesc: string;
+      playNowBtn: string;
+      clearHistoryBtn: string;
+      sessionSelector: string;
+      latestSession: string;
+      sessionLabel: string;
+      kpiCompleted: string;
+      kpiAccuracy: string;
+      kpiAvgTime: string;
+      kpiAttempts: string;
+      kpiSuccesses: string;
+      kpiStability: string;
+      chartDifficultyTitle: string;
+      chartComparisonTitle: string;
+      chartEarlyLabel: string;
+      chartLaterLabel: string;
+      metricAccuracy: string;
+      metricStability: string;
+      metricControl: string;
+      metricComposite: string;
+      aiLogTitle: string;
+      noAdjustments: string;
+      disclaimer: string;
+      backMenuBtn: string;
+      motionSectionTitle: string;
+      motionSectionSubtitle: string;
+      motionScoreLabel: string;
+      smoothnessLabel: string;
+      holdingStabilityLabel: string;
+      pathEfficiencyLabel: string;
+      targetAccuracyLabel: string;
+      failedAttemptsLabel: string;
+      grabStatsLabel: string;
+      rotationEventsLabel: string;
+      insufficientData: string;
+      motionProfileTitle: string;
+      formulaCaption: string;
+    };
+    replay: {
+      sectionTitle: string;
+      sectionSubtitle: string;
+      filterAllPieces: string;
+      filterPieceLabel: string;
+      attemptListTitle: string;
+      attemptPrefix: string;
+      noAttemptsInFilter: string;
+      sourceCamera: string;
+      sourceMouse: string;
+      sourceUnknown: string;
+      resultSuccess: string;
+      resultMiss: string;
+      playBtn: string;
+      pauseBtn: string;
+      restartBtn: string;
+      scrubberLabel: string;
+      speedLabel: string;
+      elapsedLabel: string;
+      legendPickup: string;
+      legendTarget: string;
+      legendRelease: string;
+      legendTraveled: string;
+      legendRemaining: string;
+      briefSampleNotice: string;
+      unavailableTitle: string;
+      reasonMissingRecording: string;
+      reasonEmptyTrajectory: string;
+      reasonInsufficientSamples: string;
+      reasonInvalidCoordinates: string;
+      reasonZeroDuration: string;
+      rotationTitle: string;
+      rotationInitial: string;
+      rotationFinal: string;
+      rotationTarget: string;
+      rotationError: string;
+      rotationAdjustments: string;
+      rotationUnavailable: string;
+      metricsTitle: string;
+      metricPathLength: string;
+      metricDirectDistance: string;
+      comparisonTitle: string;
+      comparisonSubtitle: string;
+      comparisonModeOverlay: string;
+      comparisonModeSideBySide: string;
+      comparisonFirstLabel: string;
+      comparisonLastLabel: string;
+      comparisonSelectPrompt: string;
+      comparisonNoAttempts: string;
+      comparisonSingleAttempt: string;
+      comparisonInsufficientValid: string;
+      comparisonMetricLabel: string;
+      comparisonDeltaLabel: string;
+      comparisonDurationLabel: string;
+      comparisonResultLabel: string;
+    };
+    howTo: {
+      title: string;
+      step1Title: string;
+      step1Desc: string;
+      step2Title: string;
+      step2Desc: string;
+      step3Title: string;
+      step3Desc: string;
+      step4Title: string;
+      step4Desc: string;
+      mouseTitle: string;
+      mouseDesc: string;
+      closeBtn: string;
+    };
+    settings: {
+      title: string;
+      languageLabel: string;
+      voiceLabel: string;
+      sfxLabel: string;
+      musicLabel: string;
+      wristRotateLabel: string;
+      wristRotateDesc: string;
+      controlModeLabel: string;
+      resetDataBtn: string;
+      resetDone: string;
+      closeBtn: string;
+    };
+    speech: {
+      gameStart: string;
+      placeSuccess: string;
+      placeError: string;
+      difficultyUp: string;
+      difficultyDown: string;
+      victory: string;
+    };
+  }
+> = {
+  ar: {
+    brandTitle: 'رَمِّم',
+    brandSub: 'RAMMEM',
+    nav: {
+      menu: 'الرئيسية',
+      howToPlay: 'طريقة اللعب',
+      analytics: 'التحليلات',
+      settings: 'الإعدادات',
+      startAction: 'ابدأ الترميم',
+    },
+    menu: {
+      kicker: 'تجربة ترميم تراثية تفاعلية بتتبع اليد',
+      headline: 'استعد مجد القناع الملكي بيديك',
+      subheadline:
+        'اجمع القطع الست المكسورة لقناع الفرعون الذهبي عبر تتبع حركة اليد بالذكاء الاصطناعي في الوقت الحقيقي أو باستخدام الفأرة.',
+      startBtn: 'ابدأ الترميم',
+      howToBtn: 'طريقة اللعب',
+      settingsBtn: 'الإعدادات',
+      analyticsBtn: 'لوحة الأداء',
+      langToggle: 'English',
+      specsLine: 'تتبع ٢١ نقطة لليد · صعوبة تكيفية ذكية · تحليلات حقيقية',
+    },
+    intro: {
+      title: 'نداء حارس التراث',
+      story:
+        'أنت حارس التراث المصري. تعرّض قناع ملكي عريق للتلف والانقسام إلى ست قطع أثرية. مهمتك أن تعيد تركيبه بيديك وتُعيد إليه بهاءه الذهبي الخالد.',
+      missionNote:
+        'استخدم إيماءة الضم (السبابة والإبهام) لالتقاط القطع، وحرّك يدك لوضعها في موضعها الصحيح داخل الإطار الملكي.',
+      beginBtn: 'الانتقال إلى معايرة الكاميرا',
+      listenBtn: 'استماع للسرد الصوتي',
+      backBtn: 'العودة للرئيسية',
+    },
+    calibration: {
+      title: 'معايرة الكاميرا وتتبع اليد',
+      subtitle:
+        'وجّه يدك أمام الكاميرا في إضاءة واضحة للتحقق من التقاط ٢١ نقطة مفصلية لليد وتجربة إيماءة الضم.',
+      requestCameraBtn: 'تفعيل الكاميرا',
+      recalibrateBtn: 'إعادة المعايرة',
+      continueBtn: 'ابدأ الترميم الآن',
+      useMouseBtn: 'المتابعة باستخدام الفأرة',
+      statusIdle: 'في انتظار تفعيل الكاميرا أو اختيار وضع الفأرة',
+      statusRequesting: 'جارٍ طلب إذن الوصول إلى الكاميرا...',
+      statusLoadingModel: 'جارٍ تحميل نموذج MediaPipe لتتبع اليد...',
+      statusReadyNoHand: 'الكاميرا نشطة — أظهر يدك بوضوح أمام العدسة',
+      statusHandDetected: 'تم رصد اليد بنجاح — تتبع ٢١ نقطة نشط',
+      statusErrorDenied:
+        'تم رفض إذن الكاميرا. يمكنك منح الإذن من إعدادات المتصفح أو اللعب مباشرة باستخدام الفأرة.',
+      statusErrorNoDevice:
+        'لم يتم العثور على كاميرا متصلة. يمكنك المتابعة باستخدام الفأرة.',
+      statusErrorGeneric:
+        'تعذّر تشغيل الكاميرا. يمكنك إعادة المحاولة أو اللعب باستخدام الفأرة.',
+      pinchTitle: 'اختبار إيماءة الضم',
+      pinchDesc:
+        'قرّب طرف الإبهام من طرف السبابة للالتقاط، وافتح أصابعك لإفلات القطعة.',
+      pinchMeterLabel: 'مؤشر الضم',
+      pinchTestPrompt: 'جرّب ضم أصابعك الآن للتحقق من الاستجابة',
+      pinchTestSuccess: 'تم التقاط إيماءة الضم بدقة — جاهز للترميم',
+      landmarksCount: 'النقاط المرصودة',
+      handednessLabel: 'اليد المرصودة',
+    },
+    game: {
+      title: 'منضدة الترميم الملكية',
+      progressLabel: 'القطع المستعادة',
+      accuracyLabel: 'الدقة',
+      difficultyLabel: 'مستوى الصعوبة',
+      controlCamera: 'تتبع اليد',
+      controlMouse: 'الفأرة',
+      switchToMouse: 'التبديل للفأرة',
+      switchToCamera: 'التبديل للكاميرا',
+      pause: 'إيقاف مؤقت',
+      resume: 'استئناف',
+      restart: 'إعادة البدء',
+      endSession: 'إنهاء وعرض التحليلات',
+      pausedTitle: 'الترميم متوقف مؤقتاً',
+      pausedSubtitle: 'يمكنك استئناف الجلسة أو بدء جلسة جديدة.',
+      rotateHintCamera: 'أدِر المعصم بلطف أو اضغط Q / E لتدوير القطعة',
+      rotateHintMouse: 'اسحب القطعة بالفأرة · استخدم Q / E أو عجلة الفأرة للتدوير',
+      grabbedLabel: 'قطعة ممسوكة',
+      hoverHint: 'ضم أصابعك أو اضغط لالتقاط القطعة الذهبية',
+      aiReasonPrefix: 'تكيّف الذكاء الاصطناعي:',
+      narrationLabel: 'الراوي',
+      placeErrorToast: 'الموضع غير دقيق بعد — حاول محاذاة الحواف الذهبية',
+      placeSuccessToast: 'تم تثبيت القطعة الأثرية بنجاح',
+      cameraLostBanner: 'انقطع اتصال الكاميرا — تم التبديل التلقائي للفأرة دون فقدان تقدمك',
+    },
+    victory: {
+      title: 'مذهل! لقد عاد القناع إلى مجده من جديد!',
+      subtitle: 'اكتمل ترميم القطع الست للقناع الملكي الذهبي بدقة وتفانٍ.',
+      congratsSpeech: 'مذهل! لقد عاد القناع إلى مجده من جديد!',
+      completedLabel: 'القطع المستعادة',
+      accuracyLabel: 'نسبة الدقة',
+      avgTimeLabel: 'متوسط زمن القطعة',
+      stabilityLabel: 'ثبات الحركة',
+      finalDifficultyLabel: 'المستوى التكيفي النهائي',
+      viewAnalyticsBtn: 'عرض لوحة الأداء والتحليلات',
+      restartBtn: 'بدء جلسة ترميم جديدة',
+      menuBtn: 'العودة للرئيسية',
+    },
+    dashboard: {
+      title: 'لوحة تحليل الأداء والذكاء التكيفي',
+      subtitle:
+        'تحليلات حقيقية مسجّلة من جلسات الترميم الفعلية دون أي بيانات مصطنعة.',
+      emptyTitle: 'لا توجد جلسات مسجّلة بعد',
+      emptyDesc:
+        'أكمل محاولات ترميم في اللعبة لتظهر هنا رسوم Chart.js ومقارنات الأداء الفعلية.',
+      playNowBtn: 'ابدأ أول جلسة',
+      clearHistoryBtn: 'مسح السجل المحلي',
+      sessionSelector: 'اختر الجلسة',
+      latestSession: 'أحدث جلسة',
+      sessionLabel: 'جلسة',
+      kpiCompleted: 'القطع المكتملة',
+      kpiAccuracy: 'نسبة الدقة',
+      kpiAvgTime: 'متوسط زمن التركيب',
+      kpiAttempts: 'إجمالي المحاولات',
+      kpiSuccesses: 'المحاولات الناجحة',
+      kpiStability: 'درجة ثبات الحركة',
+      chartDifficultyTitle: 'تطور الأداء ومستوى الصعوبة عبر المحاولات',
+      chartComparisonTitle: 'مقارنة المحاولات المبكرة مقابل المتأخرة',
+      chartEarlyLabel: 'المحاولات المبكرة',
+      chartLaterLabel: 'المحاولات المتأخرة',
+      metricAccuracy: 'الدقة %',
+      metricStability: 'الثبات %',
+      metricControl: 'التحكم %',
+      metricComposite: 'الدرجة التكيفية %',
+      aiLogTitle: 'سجل قرارات التكيّف الذكي',
+      noAdjustments: 'حافظ الأداء على استقرار المستوى دون الحاجة لتعديلات.',
+      disclaimer:
+        'تنويه: رَمِّم نموذج تجريبي تفاعلي للترميم الرقمي ولا يُقدّم تشخيصاً طبياً أو ادعاءات علاجية.',
+      backMenuBtn: 'العودة للرئيسية',
+      motionSectionTitle: 'الذكاء الحركي وتفسير الأداء',
+      motionSectionSubtitle:
+        'تحليل جودة الحركة من المسار الفعلي المسجّل أثناء الالتقاط والتحريك والتثبيت.',
+      motionScoreLabel: 'مؤشر الأداء الحركي',
+      smoothnessLabel: 'سلاسة الحركة',
+      holdingStabilityLabel: 'ثبات الإمساك',
+      pathEfficiencyLabel: 'كفاءة المسار',
+      targetAccuracyLabel: 'دقة الهدف',
+      failedAttemptsLabel: 'محاولات غير مكتملة',
+      grabStatsLabel: 'الالتقاط (ناجح / فاشل)',
+      rotationEventsLabel: 'تعديلات التدوير',
+      insufficientData: 'بيانات حركة غير كافية',
+      motionProfileTitle: 'توزيع مقاييس الذكاء الحركي',
+      formulaCaption:
+        'المعادلة: 0.30 دقة الهدف + 0.25 ثبات الإمساك + 0.25 التحكم في الحركة + 0.20 كفاءة الزمن',
+    },
+    replay: {
+      sectionTitle: 'إعادة تشغيل الحركة والتحليل البصري للمسار',
+      sectionSubtitle:
+        'استعراض المسار الحقيقي لحركة اليد أو الفأرة وزاوية القطعة عبر الزمن من البيانات المسجّلة فعلياً.',
+      filterAllPieces: 'كل القطع',
+      filterPieceLabel: 'تصفية حسب القطعة',
+      attemptListTitle: 'سجل المحاولات القابلة للاستعراض',
+      attemptPrefix: 'محاولة',
+      noAttemptsInFilter: 'لا توجد محاولات مسجّلة لهذه القطعة في هذه الجلسة.',
+      sourceCamera: 'تتبع اليد',
+      sourceMouse: 'الفأرة',
+      sourceUnknown: 'غير محدد',
+      resultSuccess: 'تثبيت صحيح',
+      resultMiss: 'محاولة غير مكتملة',
+      playBtn: 'تشغيل',
+      pauseBtn: 'إيقاف مؤقت',
+      restartBtn: 'إعادة من البداية',
+      scrubberLabel: 'شريط التمرير الزمني لإعادة الحركة',
+      speedLabel: 'سرعة التشغيل',
+      elapsedLabel: 'الزمن المنقضي',
+      legendPickup: 'الالتقاط',
+      legendTarget: 'الهدف',
+      legendRelease: 'الإفلات',
+      legendTraveled: 'المسار المقطوع',
+      legendRemaining: 'المسار الكامل',
+      briefSampleNotice:
+        'ملاحظة: مسار قصير بنقاط محدودة — يُعرض المسار الفعلي المتاح بينما مقاييس السلاسة التفصيلية غير متاحة.',
+      unavailableTitle: 'إعادة الحركة غير متاحة لهذه المحاولة',
+      reasonMissingRecording:
+        'هذه المحاولة من جلسة سابقة لا تحتوي على سجل مسار حركة محفوظ.',
+      reasonEmptyTrajectory:
+        'لا توجد نقاط مسار مسجّلة لهذه المحاولة.',
+      reasonInsufficientSamples:
+        'تم تسجيل نقطة واحدة فقط؛ يلزم نقطتان على الأقل لرسم وإعادة تشغيل المسار.',
+      reasonInvalidCoordinates:
+        'تعذّر التحقق من إحداثيات المسار المسجّلة لهذه المحاولة.',
+      reasonZeroDuration:
+        'مدّة السحب المسجّلة تساوي صفراً؛ لا يوجد امتداد زمني للتشغيل المتحرّك.',
+      rotationTitle: 'تطور زاوية الدوران',
+      rotationInitial: 'البداية',
+      rotationFinal: 'النهاية',
+      rotationTarget: 'الهدف',
+      rotationError: 'الخطأ الزاوي',
+      rotationAdjustments: 'تعديلات التدوير',
+      rotationUnavailable:
+        'بيانات التدوير التفصيلية غير متوفرة لهذا السجل.',
+      metricsTitle: 'مؤشرات المحاولة المختارة',
+      metricPathLength: 'طول المسار الفعلي',
+      metricDirectDistance: 'المسافة المباشرة',
+      comparisonTitle: 'مقارنة المحاولة الأولى مقابل الأخيرة لنفس القطعة',
+      comparisonSubtitle:
+        'مقارنة موضوعية بين أول وآخر مسار صالح مسجّل للقطعة داخل هذه الجلسة.',
+      comparisonModeOverlay: 'عرض متراكب',
+      comparisonModeSideBySide: 'جنباً إلى جنب',
+      comparisonFirstLabel: 'المحاولة الأولى',
+      comparisonLastLabel: 'المحاولة الأخيرة',
+      comparisonSelectPrompt:
+        'اختر قطعة محددة من القائمة لعرض مقارنة المحاولة الأولى مقابل الأخيرة.',
+      comparisonNoAttempts:
+        'لا توجد محاولات لهذه القطعة في الجلسة المحددة.',
+      comparisonSingleAttempt:
+        'تتطلب المقارنة محاولتين صالحتين على الأقل لنفس القطعة؛ توجد محاولة واحدة فقط حتى الآن.',
+      comparisonInsufficientValid:
+        'لا توجد محاولتان ببيانات مسار كاملة صالحة للمقارنة لهذه القطعة.',
+      comparisonMetricLabel: 'المقياس',
+      comparisonDeltaLabel: 'الفارق',
+      comparisonDurationLabel: 'المدة الزمنية',
+      comparisonResultLabel: 'النتيجة',
+    },
+    howTo: {
+      title: 'دليل الترميم والتحكم',
+      step1Title: '١. التقط القطعة بإيماءة الضم',
+      step1Desc:
+        'حرّك المؤشر فوق أي قطعة مكسورة ثم ضمّ طرف الإبهام مع السبابة لإمساكها.',
+      step2Title: '٢. انقلها إلى الإطار الذهبي',
+      step2Desc:
+        'حافظ على ضمّ أصابعك وحرّك يدك نحو الموقع المطابق في القناع المركزي.',
+      step3Title: '٣. التدوير والمحاذاة',
+      step3Desc:
+        'يمكنك تدوير المعصم برفق (أو استخدام مفتاحَي Q و E) لمحاذاة زاوية القطعة.',
+      step4Title: '٤. أفلت القطعة للتثبيت',
+      step4Desc:
+        'افتح أصابعك عندما يتوهج الموضع المستهدف باللون الفيروزي والذهبي لتثبيتها.',
+      mouseTitle: 'التحكم البديل بالفأرة',
+      mouseDesc:
+        'اضغط مع الاستمرار لسحب القطعة، واستخدم عجلة الفأرة أو Q/E لتدويرها في حال عدم توفر الكاميرا.',
+      closeBtn: 'فهمت، إغلاق',
+    },
+    settings: {
+      title: 'إعدادات التجربة',
+      languageLabel: 'لغة الواجهة والسرد',
+      voiceLabel: 'السرد الصوتي (Web Speech API)',
+      sfxLabel: 'المؤثرات الصوتية للترميم',
+      musicLabel: 'الموسيقى المحيطية الهادئة',
+      wristRotateLabel: 'تدوير القطعة بحركة المعصم',
+      wristRotateDesc: 'تفعيل تدوير القطع الممسوكة عبر إمالة المعصم أمام الكاميرا',
+      controlModeLabel: 'نمط التحكم الافتراضي',
+      resetDataBtn: 'حذف جميع الجلسات المحفوظة',
+      resetDone: 'تم مسح السجل المحلي بنجاح',
+      closeBtn: 'حفظ وإغلاق',
+    },
+    speech: {
+      gameStart: 'أهلاً بك يا حارس التراث، مهمتك إعادة القناع إلى مجده.',
+      placeSuccess: 'أحسنت! لقد استعدت جزءاً من هذا الكنز التاريخي.',
+      placeError: 'لا بأس، حاول مرة أخرى.',
+      difficultyUp: 'لقد لاحظنا تحسناً في أدائك، سنزيد التحدي قليلاً.',
+      difficultyDown: 'سنزيد من المساعدة البصرية والدقة لتسهيل الترميم.',
+      victory: 'مذهل! لقد عاد القناع إلى مجده من جديد!',
+    },
+  },
+  en: {
+    brandTitle: 'RAMMEM',
+    brandSub: 'رَمِّم',
+    nav: {
+      menu: 'Main Menu',
+      howToPlay: 'How to Play',
+      analytics: 'Analytics',
+      settings: 'Settings',
+      startAction: 'Start Restoration',
+    },
+    menu: {
+      kicker: 'Interactive Heritage Restoration via Hand Tracking',
+      headline: 'Restore the Royal Golden Mask with Your Hands',
+      subheadline:
+        'Reassemble the six fractured pieces of the ancient pharaoh funerary mask using real-time AI webcam hand gestures or mouse control.',
+      startBtn: 'Start Restoration',
+      howToBtn: 'How to Play',
+      settingsBtn: 'Settings',
+      analyticsBtn: 'Performance Dashboard',
+      langToggle: 'العربية',
+      specsLine: '21-Landmark Hand Tracking · Adaptive AI Difficulty · Real Analytics',
+    },
+    intro: {
+      title: 'Call of the Heritage Guardian',
+      story:
+        'You are the Guardian of Egyptian Heritage. An ancient royal mask has been damaged. Your mission is to restore it using your hands and bring its golden glory back.',
+      missionNote:
+        'Pinch your thumb and index finger to pick up each golden fragment, guide it into the royal silhouette, and release to lock it in place.',
+      beginBtn: 'Continue to Camera Calibration',
+      listenBtn: 'Play Voice Narration',
+      backBtn: 'Back to Menu',
+    },
+    calibration: {
+      title: 'Camera & Hand Tracking Calibration',
+      subtitle:
+        'Hold your hand in clear lighting in front of your webcam to verify 21-landmark detection and test the pinch gesture.',
+      requestCameraBtn: 'Enable Webcam',
+      recalibrateBtn: 'Recalibrate',
+      continueBtn: 'Begin Restoration',
+      useMouseBtn: 'Continue with Mouse Control',
+      statusIdle: 'Waiting for webcam permission or mouse mode selection',
+      statusRequesting: 'Requesting webcam access...',
+      statusLoadingModel: 'Loading MediaPipe Hand Landmarker...',
+      statusReadyNoHand: 'Camera active — show your hand clearly to the lens',
+      statusHandDetected: 'Hand detected — 21-landmark tracking active',
+      statusErrorDenied:
+        'Camera permission was denied. You can allow access in browser settings or play immediately with mouse control.',
+      statusErrorNoDevice:
+        'No webcam device found. You can continue smoothly using mouse control.',
+      statusErrorGeneric:
+        'Unable to initialize camera stream. Retry or continue with mouse control.',
+      pinchTitle: 'Pinch Gesture Check',
+      pinchDesc:
+        'Touch your thumb tip and index fingertip together to grab; open your fingers to release.',
+      pinchMeterLabel: 'Pinch Strength',
+      pinchTestPrompt: 'Pinch your fingers together now to verify grab detection',
+      pinchTestSuccess: 'Pinch gesture verified — ready for restoration',
+      landmarksCount: 'Landmarks Tracked',
+      handednessLabel: 'Detected Hand',
+    },
+    game: {
+      title: 'Royal Restoration Workbench',
+      progressLabel: 'Pieces Restored',
+      accuracyLabel: 'Accuracy',
+      difficultyLabel: 'Adaptive Level',
+      controlCamera: 'Hand Tracking',
+      controlMouse: 'Mouse Control',
+      switchToMouse: 'Switch to Mouse',
+      switchToCamera: 'Switch to Camera',
+      pause: 'Pause',
+      resume: 'Resume',
+      restart: 'Restart',
+      endSession: 'Finish & Analytics',
+      pausedTitle: 'Restoration Paused',
+      pausedSubtitle: 'Resume your current session or restart a fresh restoration.',
+      rotateHintCamera: 'Tilt your wrist gently or press Q / E to rotate the piece',
+      rotateHintMouse: 'Drag to move · Scroll wheel or press Q / E to rotate',
+      grabbedLabel: 'Holding Piece',
+      hoverHint: 'Pinch or click-drag any fragment to restore it',
+      aiReasonPrefix: 'Adaptive AI:',
+      narrationLabel: 'Narrator',
+      placeErrorToast: 'Not aligned yet — match the golden silhouette and try again',
+      placeSuccessToast: 'Artifact fragment locked into place',
+      cameraLostBanner: 'Webcam disconnected — switched seamlessly to mouse control',
+    },
+    victory: {
+      title: 'Magnificent! The Mask Has Returned to Glory!',
+      subtitle:
+        'All six ancient fragments of the golden pharaoh mask have been restored.',
+      congratsSpeech: 'Magnificent! The mask has returned to glory once again!',
+      completedLabel: 'Completed Pieces',
+      accuracyLabel: 'Accuracy',
+      avgTimeLabel: 'Avg. Placement Time',
+      stabilityLabel: 'Movement Stability',
+      finalDifficultyLabel: 'Final Adaptive Level',
+      viewAnalyticsBtn: 'Open Performance Dashboard',
+      restartBtn: 'Start New Restoration',
+      menuBtn: 'Return to Main Menu',
+    },
+    dashboard: {
+      title: 'Performance & Adaptive AI Analytics',
+      subtitle:
+        'Real telemetry recorded directly from your completed and active restoration sessions.',
+      emptyTitle: 'No Recorded Sessions Yet',
+      emptyDesc:
+        'Complete restoration attempts in the game to populate real Chart.js metrics and early-vs-late comparisons.',
+      playNowBtn: 'Start First Session',
+      clearHistoryBtn: 'Clear Local History',
+      sessionSelector: 'Select Session',
+      latestSession: 'Latest Session',
+      sessionLabel: 'Session',
+      kpiCompleted: 'Completed Pieces',
+      kpiAccuracy: 'Accuracy',
+      kpiAvgTime: 'Avg. Placement Time',
+      kpiAttempts: 'Total Attempts',
+      kpiSuccesses: 'Successful Attempts',
+      kpiStability: 'Movement Stability',
+      chartDifficultyTitle: 'Performance Score & Difficulty Progression',
+      chartComparisonTitle: 'Early Attempts vs. Later Attempts',
+      chartEarlyLabel: 'Early Attempts',
+      chartLaterLabel: 'Later Attempts',
+      metricAccuracy: 'Accuracy %',
+      metricStability: 'Stability %',
+      metricControl: 'Control %',
+      metricComposite: 'Adaptive Score %',
+      aiLogTitle: 'Adaptive Difficulty Change Log',
+      noAdjustments: 'Performance remained steady within the active difficulty band.',
+      disclaimer:
+        'Note: RAMMEM is an experimental interactive prototype and does not provide medical diagnosis or clinical claims.',
+      backMenuBtn: 'Back to Main Menu',
+      motionSectionTitle: 'Motion Intelligence & Trajectory Analysis',
+      motionSectionSubtitle:
+        'Explainable motion quality derived strictly from recorded pickup, drag, and placement trajectories.',
+      motionScoreLabel: 'Motion Performance Score',
+      smoothnessLabel: 'Movement Smoothness',
+      holdingStabilityLabel: 'Holding Stability',
+      pathEfficiencyLabel: 'Path Efficiency',
+      targetAccuracyLabel: 'Target Accuracy',
+      failedAttemptsLabel: 'Failed Placements',
+      grabStatsLabel: 'Grabs (Success / Failed)',
+      rotationEventsLabel: 'Rotation Adjustments',
+      insufficientData: 'Insufficient movement data',
+      motionProfileTitle: 'Motion Intelligence Breakdown',
+      formulaCaption:
+        'Formula: 0.30 Target Accuracy + 0.25 Holding Stability + 0.25 Movement Control + 0.20 Time Efficiency',
+    },
+    replay: {
+      sectionTitle: 'Movement Replay & Visual Trajectory Analysis',
+      sectionSubtitle:
+        'Inspect how each piece traveled across the workbench using recorded timestamped coordinates and rotation samples.',
+      filterAllPieces: 'All Pieces',
+      filterPieceLabel: 'Filter by Piece',
+      attemptListTitle: 'Recorded Attempt History',
+      attemptPrefix: 'Attempt',
+      noAttemptsInFilter: 'No recorded attempts match this piece filter in the selected session.',
+      sourceCamera: 'Camera Hand',
+      sourceMouse: 'Mouse',
+      sourceUnknown: 'Unspecified',
+      resultSuccess: 'Placed',
+      resultMiss: 'Missed',
+      playBtn: 'Play',
+      pauseBtn: 'Pause',
+      restartBtn: 'Restart',
+      scrubberLabel: 'Movement replay timeline scrubber',
+      speedLabel: 'Playback Speed',
+      elapsedLabel: 'Elapsed Time',
+      legendPickup: 'Pickup',
+      legendTarget: 'Target',
+      legendRelease: 'Release',
+      legendTraveled: 'Traveled Path',
+      legendRemaining: 'Full Path',
+      briefSampleNotice:
+        'Note: Brief drag with limited samples — recorded path points are displayed, while statistical motion scores remain unavailable.',
+      unavailableTitle: 'Movement Replay Unavailable for This Attempt',
+      reasonMissingRecording:
+        'This attempt is from an earlier record format that does not include a saved trajectory.',
+      reasonEmptyTrajectory:
+        'No trajectory samples were recorded for this attempt.',
+      reasonInsufficientSamples:
+        'Only one trajectory point was captured; at least two recorded points are needed to animate movement.',
+      reasonInvalidCoordinates:
+        'Recorded trajectory coordinates for this attempt could not be validated cleanly.',
+      reasonZeroDuration:
+        'Recorded drag elapsed time is 0 ms, so temporal playback cannot advance.',
+      rotationTitle: 'Rotation Alignment',
+      rotationInitial: 'Initial',
+      rotationFinal: 'Final',
+      rotationTarget: 'Target',
+      rotationError: 'Angular Error',
+      rotationAdjustments: 'Rotation Events',
+      rotationUnavailable:
+        'Detailed rotation metadata is unavailable for this recorded attempt.',
+      metricsTitle: 'Selected Attempt Metrics',
+      metricPathLength: 'Actual Path Length',
+      metricDirectDistance: 'Direct Distance',
+      comparisonTitle: 'First vs. Last Attempt Comparison',
+      comparisonSubtitle:
+        'Direct visual and numeric comparison between the first and last valid recorded attempts for this piece.',
+      comparisonModeOverlay: 'Overlay',
+      comparisonModeSideBySide: 'Side by Side',
+      comparisonFirstLabel: 'First Attempt',
+      comparisonLastLabel: 'Last Attempt',
+      comparisonSelectPrompt:
+        'Select a specific piece above to compare its first vs. last recorded attempt.',
+      comparisonNoAttempts:
+        'No attempts exist for this piece in the selected session.',
+      comparisonSingleAttempt:
+        'At least 2 valid attempts for this piece are required for comparison; only 1 attempt exists.',
+      comparisonInsufficientValid:
+        'Fewer than 2 attempts for this piece have valid recorded trajectories for comparison.',
+      comparisonMetricLabel: 'Metric',
+      comparisonDeltaLabel: 'Delta',
+      comparisonDurationLabel: 'Duration',
+      comparisonResultLabel: 'Outcome',
+    },
+    howTo: {
+      title: 'Restoration & Gesture Guide',
+      step1Title: '1. Pinch to Grab',
+      step1Desc:
+        'Hover over a golden fragment and bring your thumb tip and index fingertip together.',
+      step2Title: '2. Guide to the Frame',
+      step2Desc:
+        'Keep fingers pinched while moving your hand toward the matching slot on the central mask.',
+      step3Title: '3. Align & Rotate',
+      step3Desc:
+        'Gently roll your wrist (or press Q / E) when a piece needs angular alignment.',
+      step4Title: '4. Open Fingers to Place',
+      step4Desc:
+        'Release your pinch when the target zone glows turquoise and gold to lock the fragment.',
+      mouseTitle: 'Mouse Fallback Controls',
+      mouseDesc:
+        'Click and drag fragments into position; use mouse wheel or Q / E keys to rotate.',
+      closeBtn: 'Got It',
+    },
+    settings: {
+      title: 'Experience Settings',
+      languageLabel: 'Interface & Narration Language',
+      voiceLabel: 'Voice Narration (Web Speech API)',
+      sfxLabel: 'Restoration Sound Effects',
+      musicLabel: 'Ambient Temple Soundscape',
+      wristRotateLabel: 'Wrist Rotation Control',
+      wristRotateDesc: 'Rotate held fragments using gentle wrist roll in camera mode',
+      controlModeLabel: 'Default Control Mode',
+      resetDataBtn: 'Clear All Saved Sessions',
+      resetDone: 'Local session history cleared',
+      closeBtn: 'Save & Close',
+    },
+    speech: {
+      gameStart:
+        'Welcome, Guardian of Heritage. Your mission is to restore the mask to its glory.',
+      placeSuccess:
+        'Well done! You have restored a piece of this historical treasure.',
+      placeError: 'That is alright, try again.',
+      difficultyUp:
+        'We noticed improvement in your performance, we will raise the challenge slightly.',
+      difficultyDown:
+        'Increasing visual guidance and tolerance to support your restoration.',
+      victory: 'Magnificent! The mask has returned to its glory once again!',
+    },
+  },
+};
